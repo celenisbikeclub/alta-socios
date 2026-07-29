@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termos e Condicións — Club Deportivo Celenis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --river:#1F4E4A;
+    --river-dark:#163936;
+    --stone:#EFE9DD;
+    --stone-light:#F8F5EE;
+    --clay:#8B5E3C;
+    --moss:#4C6B4F;
+    --ink:#2A2A24;
+    --ink-soft:#5B564C;
+    --brass:#B8935A;
+    --line:#D9D0BE;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--stone);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:820px;
+    margin:0 auto;
+    padding:0 24px 80px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    background:linear-gradient(180deg, var(--river) 0%, var(--river-dark) 100%);
+    color:var(--stone-light);
+    padding:56px 24px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  header .wrap{padding-bottom:0;}
+
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    font-weight:600;
+    margin:0 0 10px;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(30px, 5vw, 44px);
+    line-height:1.12;
+    margin:0 0 14px;
+    letter-spacing:-.01em;
+  }
+
+  header p.lead{
+    max-width:56ch;
+    color:#D7E4E1;
+    font-size:16.5px;
+    margin:0 0 28px;
+  }
+
+  .river-line{
+    width:100%;
+    height:26px;
+    display:block;
+    margin-top:8px;
+  }
+
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    font-size:13.5px;
+    color:#BFD3CE;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.14);
+  }
+  .meta-row strong{color:#EDE4CF; font-weight:600;}
+
+  /* ---------- Body ---------- */
+  main{padding-top:44px;}
+
+  .intro{
+    background:var(--stone-light);
+    border:1px solid var(--line);
+    border-left:4px solid var(--moss);
+    border-radius:2px;
+    padding:20px 24px;
+    margin-bottom:44px;
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .intro strong{color:var(--ink);}
+
+  section.clause{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:0 22px;
+    padding:28px 0;
+    border-top:1px solid var(--line);
+  }
+  section.clause:first-of-type{border-top:1px solid var(--line);}
+
+  .num{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:28px;
+    color:var(--brass);
+    line-height:1;
+    padding-top:4px;
+  }
+
+  .clause h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19.5px;
+    color:var(--river-dark);
+    margin:0 0 10px;
+    letter-spacing:-.005em;
+  }
+
+  .clause p{margin:0 0 12px; color:var(--ink);}
+  .clause p:last-child{margin-bottom:0;}
+
+  .clause ul{margin:8px 0 12px; padding-left:20px;}
+  .clause li{margin-bottom:7px;}
+
+  .highlight{
+    background:#FBF1E4;
+    border:1px solid #E9D4AE;
+    border-radius:3px;
+    padding:14px 18px;
+    margin:14px 0;
+    font-size:15px;
+  }
+  .highlight strong{color:var(--clay);}
+
+  .tag{
+    display:inline-block;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--river);
+    background:#E2ECE9;
+    border-radius:20px;
+    padding:3px 10px;
+    margin-bottom:10px;
+  }
+
+  /* ---------- Acceptance box ---------- */
+  .acceptance{
+    margin-top:48px;
+    background:var(--river-dark);
+    color:var(--stone-light);
+    border-radius:6px;
+    padding:32px 30px;
+  }
+  .acceptance h2{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    margin:0 0 12px;
+    color:#F3E9D2;
+  }
+  .acceptance p{
+    color:#CBDBD7;
+    font-size:14.5px;
+    margin:0 0 18px;
+  }
+  .checkline{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:4px;
+    padding:16px 18px;
+    font-size:14.5px;
+  }
+  .checkline input{
+    margin-top:3px;
+    width:16px;
+    height:16px;
+    accent-color:var(--brass);
+    flex-shrink:0;
+  }
+
+  footer{
+    margin-top:40px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    font-size:13px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  @media (max-width:560px){
+    section.clause{grid-template-columns:40px 1fr; gap:0 14px;}
+    .num{font-size:20px;}
+  }
+
+  @media print{
+    header{background:var(--river-dark) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .acceptance{background:var(--river-dark) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Club Deportivo Celenis · Caldas de Reis</p>
+    <h1>Termos e condicións de socio</h1>
+    <p class="lead">Documento que regula a relación entre o club e os seus socios, incluídas as condicións de participación nas saídas de ciclismo e sendeirismo. Lea con atención antes de cubrir a súa alta.</p>
+    <svg class="river-line" viewBox="0 0 800 26" preserveAspectRatio="none" fill="none">
+      <path d="M0 13 Q 50 2, 100 13 T 200 13 T 300 13 T 400 13 T 500 13 T 600 13 T 700 13 T 800 13" stroke="#B8935A" stroke-width="1.4" opacity="0.6"/>
+      <path d="M0 18 Q 50 8, 100 18 T 200 18 T 300 18 T 400 18 T 500 18 T 600 18 T 700 18 T 800 18" stroke="#3F6A64" stroke-width="1.2" opacity="0.7"/>
+    </svg>
+    <div class="meta-row">
+      <span><strong>Última actualización:</strong> xullo de 2026</span>
+      <span><strong>Contacto:</strong> celenisbikeclub@gmail.com</span>
+      <span><strong>Ámbito:</strong> Caldas de Reis, Galicia</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="intro">
+    <strong>Xuntos chegamos máis lonxe.</strong> Ao presentar o formulario de alta como socio do Club Deportivo Celenis, declara ter lido, comprendido e aceptado integramente as cláusulas seguintes, que forman parte inseparable da súa solicitude de inscrición.
+  </div>
+
+  <section class="clause">
+    <div class="num">01</div>
+    <div>
+      <h2>Obxecto e natureza do club</h2>
+      <p>O Club Deportivo Celenis é unha entidade deportiva sen ánimo de lucro, con sede en Caldas de Reis (Galicia), constituída por un grupo de persoas amigas co fin de fomentar a práctica do ciclismo de estrada, a bicicleta de montaña, o sendeirismo e o trail nun contorno de amizade, comunidade e natureza.</p>
+      <p>As actividades organizadas polo club teñen carácter <strong>recreativo, social e non competitivo</strong>. O club non organiza probas deportivas oficiais nin actividades de competición, <strong>salvo que así se indique expresamente para un evento concreto</strong>.</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">02</div>
+    <div>
+      <h2>Risco inherente á actividade</h2>
+      <p>O socio recoñece e acepta que o ciclismo (de estrada e de montaña) e o sendeirismo son actividades físicas que se desenvolven en contornos naturais, vías públicas e camiños rurais, e que conlevan <strong>riscos inherentes</strong> tales como caídas, colisións, condicións meteorolóxicas adversas, irregularidades do terreo, tráfico rodado, fauna, ou outras circunstancias imprevisibles.</p>
+      <p>A participación en calquera saída ou actividade do club é <strong>voluntaria e libre</strong>. Cada socio participa asumindo ditos riscos con pleno coñecemento de causa.</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">03</div>
+    <div>
+      <span class="tag">Cláusula clave</span>
+      <h2>Exención de responsabilidade do club nas saídas</h2>
+      <p>As saídas, rutas e actividades organizadas ou promovidas polo Club Deportivo Celenis —xa sexan oficiais, informais ou propostas por calquera socio a través das canles do club— <strong>realízanse baixo a exclusiva responsabilidade de cada participante</strong>.</p>
+      <div class="highlight">
+        <strong>O club, a súa xunta directiva, os seus organizadores voluntarios e as persoas que guían ou propoñen unha ruta quedan expresamente exonerados de calquera responsabilidade</strong> derivada de accidentes, lesións, danos materiais, perdas, roubos, ou calquera outro prexuízo que poida sufrir un socio, un acompañante ou un terceiro durante, antes ou despois dunha saída, con independencia da causa que o orixine.
+      </div>
+      <p>O club non actúa como organizador profesional de eventos deportivos nin garante o estado das vías, camiños ou condicións do contorno. As rutas propostas son orientativas e cada socio debe valorar por si mesmo a súa idoneidade segundo o seu nivel e condición física.</p>
+      <p>Esta exención non aplica nos supostos de dolo ou neglixencia grave imputable directamente ao club conforme á lexislación española vixente.</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">04</div>
+    <div>
+      <h2>Obrigas e responsabilidade do socio</h2>
+      <p>Ao participar en calquera actividade do club, o socio comprométese a:</p>
+      <ul>
+        <li>Utilizar casco homologado en todas as saídas en bicicleta, así como o equipo de seguridade adecuado (luces, elementos reflectantes, calzado apropiado en sendeirismo).</li>
+        <li>Manter a súa bicicleta e equipo en condicións correctas de uso e seguridade.</li>
+        <li>Respectar o Regulamento Xeral de Circulación e calquera normativa aplicable ás vías públicas e camiños utilizados.</li>
+        <li>Valorar honestamente o seu propio estado de saúde e forma física antes de cada saída, absténdose de participar se existe algunha condición médica que o desaconselle.</li>
+        <li>Seguir as indicacións básicas de seguridade e o sentido común durante a actividade.</li>
+        <li>Actuar con respecto cara ao resto de socios, o contorno natural e terceiras persoas.</li>
+      </ul>
+      <p>O incumprimento destas obrigas exonera aínda máis, se cabe, ao club de calquera responsabilidade derivada de dito incumprimento.</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">05</div>
+    <div>
+      <h2>Seguro e cobertura médica</h2>
+      <p>O club recomenda encarecidamente a todos os socios dispor dun seguro de accidentes deportivos e/ou de responsabilidade civil vixente, xa sexa a través de licenza federativa, seguro privado ou cobertura equivalente.</p>
+      <p><strong>O club non garante cobertura de seguro ningunha para os seus socios</strong> salvo que se indique expresamente o contrario para unha actividade concreta. A contratación dun seguro adecuado é responsabilidade exclusiva de cada socio.</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">06</div>
+    <div>
+      <h2>Socios menores de idade</h2>
+      <p>A inscrición de menores de idade require a autorización expresa do pai, nai ou titor/a legal, quen deberá asinar o formulario de alta na súa representación.</p>
+      <p>O pai, nai ou titor/a legal asume, en nome do menor, a aceptación integra destes termos e condicións, incluída a cláusula de exención de responsabilidade recollida no punto 3, e responsabilízase de valorar a idoneidade de cada actividade para o menor ao seu cargo.</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">07</div>
+    <div>
+      <h2>Dereitos de imaxe</h2>
+      <p>O club poderá realizar fotografías e vídeos durante as actividades e eventos organizados, co fin de difundilos nas súas redes sociais, páxina web e materiais de comunicación do club.</p>
+      <p>Ao aceptar estes termos, o socio autoriza o uso da súa imaxe con ditos fins, salvo que comunique expresamente o contrario por escrito a <strong>celenisbikeclub@gmail.com</strong>. O socio poderá revogar esta autorización en calquera momento.</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">08</div>
+    <div>
+      <h2>Protección de datos persoais</h2>
+      <p><strong>Responsable do tratamento:</strong> Club Deportivo Celenis, con CIF G27644822, domicilio en C/Juan Fuentes Echevarria, 32 36650 Caldas de Reis - Pontevedra, Caldas de Reis (Pontevedra). Contacto: <strong>celenisbikeclub@gmail.com</strong>.</p>
+      <p><strong>Finalidade do tratamento:</strong> Xestionar a súa condición de socio/a do club (alta, cobro da cota anual, comunicacións relativas a actividades, saídas e eventos do club, e expedición do carné de socio dixital).</p>
+      <p><strong>Base legal:</strong> A xestión da relación como socio baséase na execución da relación asociativa que se establece ao inscribirse no club. O envío de comunicacións informativas (rutas, eventos, novidades) baséase no interese lexítimo do club cara aos seus propios socios, podendo opoñerse en calquera momento.</p>
+      <p><strong>Conservación:</strong> Os datos conservaranse mentres se manteña a condición de socio/a e, posteriormente, durante os prazos legalmente esixidos para atender posibles responsabilidades.</p>
+      <p><strong>Destinatarios:</strong> Os datos non se cederán a terceiros, salvo obriga legal. Non se realizan transferencias internacionais de datos.</p>
+      <p><strong>Dereitos:</strong> O socio poderá exercer os seus dereitos de acceso, rectificación, supresión, oposición, limitación do tratamento e portabilidade escribindo a <strong>celenisbikeclub@gmail.com</strong>, indicando o dereito que desexa exercer e achegando copia do seu DNI. Se considera que o tratamento non se axusta á normativa, pode presentar unha reclamación ante a Axencia Española de Protección de Datos (www.aepd.es).</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">09</div>
+    <div>
+      <h2>Normas de conduta</h2>
+      <p>O club resérvase o dereito a suspender ou expulsar a calquera socio cuxa conduta sexa contraria ao espírito de amizade, respecto e compañeirismo que inspira a Celenis, ou que poña en risco a seguridade propia ou de terceiros durante as actividades.</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">10</div>
+    <div>
+      <h2>Modificación dos termos</h2>
+      <p>O club poderá actualizar estes termos e condicións cando sexa necesario. As modificacións relevantes comunicaranse aos socios polas canles habituais do club (correo electrónico ou grupo oficial).</p>
+    </div>
+  </section>
+
+  <section class="clause">
+    <div class="num">11</div>
+    <div>
+      <h2>Lexislación aplicable</h2>
+      <p>Estes termos e condicións ríxense pola lexislación española vixente. Para calquera controversia que puidese xurdir, ambas as partes sométense aos xulgados e tribunais que resulten competentes conforme á lei, priorizando sempre unha solución amigable entre socios.</p>
+    </div>
+  </section>
+
+  <div class="acceptance">
+    <h2>Declaración de aceptación</h2>
+    <p>Este bloque de texto pódese incorporar como caixa de verificación obrigatoria (checkbox) no formulario de alta HTML, vinculada ao envío do formulario.</p>
+    <div class="checkline">
+      <input type="checkbox" id="accept" disabled>
+      <label for="accept">Lin e acepto integramente os Termos e Condicións de socio do Club Deportivo Celenis, incluída a cláusula de exención de responsabilidade do club nas saídas e actividades (punto 3), e confirmo que participo baixo a miña propia responsabilidade.</label>
+    </div>
+  </div>
+
+  <footer>
+    <span>Club Deportivo Celenis — Caldas de Reis, Galicia</span>
+    <span>celenisbikeclub@gmail.com</span>
+    <span><a href="alta-socios-celenis.html" style="color:var(--river); font-weight:600;">← Volver ao formulario de inscrición</a></span>
+  </footer>
+
+</main>
+
+</body>
+</html>

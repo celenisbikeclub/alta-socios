@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alta de socios · Club Deportivo Celenis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --verde-oscuro:#153228;
+    --verde-medio:#2E6B4F;
+    --verde-suave:#DCE8E0;
+    --dorado:#C9A227;
+    --dorado-suave:#E6C860;
+    --fondo:#F2F5F0;
+    --tinta:#152018;
+    --tinta-suave:#516156;
+    --blanco:#FFFFFF;
+    --error:#B3492F;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--fondo);
+    color:var(--tinta);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.eyebrow{font-family:'Rajdhani', sans-serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  a{color:var(--verde-medio);}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:radial-gradient(120% 160% at 15% 0%, #1E4433 0%, var(--verde-oscuro) 55%, #0F241C 100%);
+    color:var(--blanco);
+    padding:64px 24px 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-2px;
+    height:64px;
+    background:var(--fondo);
+    clip-path: polygon(0 100%, 100% 100%, 100% 0%,
+      92% 40%, 84% 8%, 76% 44%, 68% 12%, 60% 48%, 52% 16%,
+      44% 46%, 36% 10%, 28% 42%, 20% 14%, 12% 40%, 4% 6%, 0 36%);
+  }
+  .hero-inner{
+    max-width:880px; margin:0 auto; position:relative; z-index:2;
+    display:flex; gap:32px; align-items:center; flex-wrap:wrap;
+  }
+  .hero-logo{width:112px; height:112px; flex-shrink:0; filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));}
+  .hero-text{flex:1; min-width:260px;}
+  .eyebrow{
+    text-transform:uppercase; letter-spacing:.14em; font-size:.8rem;
+    color:var(--dorado-suave); font-weight:600; margin:0 0 6px;
+  }
+  h1{font-size:clamp(1.9rem, 4vw, 2.7rem); margin:0 0 10px; font-weight:700; letter-spacing:.01em;}
+  .motto{font-style:italic; color:var(--verde-suave); margin:0 0 16px; font-size:1.05rem;}
+  .hero p.lead{max-width:60ch; color:#E7EFE9; margin:0 0 20px; font-size:.98rem;}
+  .hero-tags{display:flex; gap:10px; flex-wrap:wrap;}
+  .tag{
+    border:1px solid rgba(255,255,255,.35); border-radius:999px;
+    padding:5px 14px; font-size:.82rem; color:var(--blanco); font-family:'JetBrains Mono', monospace;
+  }
+  .cta-scroll{
+    display:inline-block; margin-top:22px; background:var(--dorado);
+    color:var(--verde-oscuro); font-weight:600; text-decoration:none;
+    padding:12px 22px; border-radius:8px; font-family:'Rajdhani', sans-serif;
+    font-size:1.05rem; letter-spacing:.02em; transition:transform .15s ease, background .15s ease;
+  }
+  .cta-scroll:hover{background:var(--dorado-suave); transform:translateY(-1px);}
+
+  /* ===== LAYOUT ===== */
+  .page{max-width:880px; margin:0 auto; padding:0 24px 80px;}
+
+  /* ===== WHEEL STEPPER ===== */
+  .stepper-wrap{
+    position:sticky; top:0; z-index:20; background:var(--fondo);
+    padding:18px 0 10px; margin-bottom:8px;
+    border-bottom:1px solid #DDE5DC;
+  }
+  .wheel-row{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+  .wheel{width:64px; height:64px; flex-shrink:0;}
+  .wheel-labels{display:flex; gap:0; flex:1; min-width:0; justify-content:space-between;}
+  .wheel-label{
+    font-family:'JetBrains Mono', monospace; font-size:.65rem; color:var(--tinta-suave);
+    text-align:center; flex:1; padding:0 2px; transition:color .2s ease;
+  }
+  .wheel-label.done{color:var(--verde-medio); font-weight:600;}
+  .wheel-label.active{color:var(--dorado); font-weight:600;}
+  .spoke{stroke:#CDD8CF; stroke-width:6; stroke-linecap:round; transition:stroke .25s ease;}
+  .spoke.done{stroke:var(--dorado);}
+  .hub{fill:var(--verde-oscuro);}
+  .rim{fill:none; stroke:var(--verde-oscuro); stroke-width:3;}
+
+  @media (max-width:560px){
+    .wheel{display:none;}
+    .stepper-wrap{padding:12px 0;}
+  }
+
+  /* ===== SECTIONS ===== */
+  section.paso{
+    background:var(--blanco);
+    border:1px solid #E1E9E0;
+    border-radius:14px;
+    padding:28px 26px;
+    margin:22px 0;
+    scroll-margin-top:100px;
+  }
+  section.paso h2{
+    font-size:1.4rem; margin:0 0 4px; color:var(--verde-oscuro); font-weight:700;
+    display:flex; align-items:center; gap:10px;
+  }
+  .num-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%; background:var(--verde-oscuro);
+    color:var(--dorado-suave); font-family:'JetBrains Mono', monospace; font-size:.85rem; flex-shrink:0;
+  }
+  .paso-sub{color:var(--tinta-suave); margin:0 0 20px; font-size:.92rem;}
+
+  .campo{margin-bottom:18px;}
+  label{
+    display:block; font-weight:500; margin-bottom:6px; font-size:.92rem; color:var(--tinta);
+  }
+  label .req{color:var(--error); margin-left:2px;}
+  input[type=text], input[type=email], input[type=tel], input[type=date], select{
+    width:100%; padding:11px 12px; border:1.5px solid #CBD6CE; border-radius:8px;
+    font-family:'Work Sans', sans-serif; font-size:.96rem; background:var(--blanco); color:var(--tinta);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus, select:focus{
+    outline:none; border-color:var(--verde-medio); box-shadow:0 0 0 3px rgba(46,107,79,.15);
+  }
+  .fila{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .fila3{display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px;}
+  @media (max-width:600px){.fila,.fila3{grid-template-columns:1fr;}}
+
+  .hint{font-size:.8rem; color:var(--tinta-suave); margin-top:5px;}
+  .error-msg{font-size:.8rem; color:var(--error); margin-top:5px; display:none;}
+  .campo.invalid input, .campo.invalid select{border-color:var(--error);}
+  .campo.invalid .error-msg{display:block;}
+
+  /* Disciplinas */
+  .disciplina-card{
+    border:1.5px solid #CBD6CE; border-radius:10px; padding:16px; margin-bottom:14px;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .disciplina-card.marcada{border-color:var(--verde-medio); background:#F6FAF6;}
+  .disciplina-head{display:flex; align-items:center; gap:12px; cursor:pointer;}
+  .disciplina-head input[type=checkbox]{width:20px; height:20px; accent-color:var(--verde-medio); flex-shrink:0;}
+  .disciplina-head span.titulo{font-weight:600; font-size:1rem;}
+  .disciplina-head span.icono{font-size:1.3rem;}
+  .nivel-select{margin-top:14px; padding-left:32px; display:none;}
+  .disciplina-card.marcada .nivel-select{display:block;}
+  .nivel-opciones{display:flex; gap:10px; flex-wrap:wrap;}
+  .nivel-opciones label{
+    display:flex; align-items:center; gap:6px; font-weight:400; margin:0;
+    border:1.5px solid #CBD6CE; border-radius:999px; padding:7px 14px; cursor:pointer; font-size:.88rem;
+  }
+  .nivel-opciones input{accent-color:var(--dorado); width:16px; height:16px;}
+  .nivel-opciones input:checked + span{font-weight:600;}
+
+  /* Tipo de socio */
+  .socio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media (max-width:700px){.socio-grid{grid-template-columns:1fr;}}
+  .socio-card{position:relative;}
+  .socio-card input{position:absolute; opacity:0; inset:0; cursor:pointer;}
+  .socio-card .card-inner{
+    border:1.5px solid #CBD6CE; border-radius:12px; padding:18px; height:100%;
+    transition:all .15s ease;
+  }
+  .socio-card input:checked + .card-inner{
+    border-color:var(--dorado); background:#FBF6E7; box-shadow:0 0 0 2px rgba(201,162,39,.25);
+  }
+  .socio-card .card-inner .icono{font-size:1.4rem; margin-bottom:6px; display:block;}
+  .socio-card .card-inner .titulo{font-weight:600; font-size:1rem; display:block; margin-bottom:6px; color:var(--verde-oscuro);}
+  .socio-card .card-inner .desc{font-size:.84rem; color:var(--tinta-suave); margin:0;}
+
+  /* Dispoñibilidade */
+  .dias-grid{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+  .dia-chip{position:relative;}
+  .dia-chip input{position:absolute; opacity:0; inset:0; cursor:pointer;}
+  .dia-chip span{
+    display:flex; align-items:center; justify-content:center;
+    width:46px; height:46px; border-radius:50%; border:1.5px solid #CBD6CE;
+    font-family:'JetBrains Mono', monospace; font-size:.85rem; font-weight:500; color:var(--tinta-suave);
+    transition:all .15s ease;
+  }
+  .dia-chip input:checked + span{background:var(--verde-medio); border-color:var(--verde-medio); color:var(--blanco);}
+  .franjas{display:flex; gap:10px; flex-wrap:wrap;}
+  .franja-chip{position:relative;}
+  .franja-chip input{position:absolute; opacity:0; inset:0; cursor:pointer;}
+  .franja-chip span{
+    display:block; padding:9px 16px; border-radius:8px; border:1.5px solid #CBD6CE;
+    font-size:.88rem; color:var(--tinta-suave); transition:all .15s ease;
+  }
+  .franja-chip input:checked + span{background:var(--dorado-suave); border-color:var(--dorado); color:var(--verde-oscuro); font-weight:600;}
+
+  /* Consentimento */
+  .consent{display:flex; gap:12px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #EEF2ED;}
+  .consent:last-child{border-bottom:none;}
+  .consent input{width:20px; height:20px; accent-color:var(--verde-medio); flex-shrink:0; margin-top:2px;}
+  .consent label{margin:0; font-weight:400; font-size:.9rem;}
+  .consent label .req{color:var(--error);}
+
+  .enviar-wrap{text-align:center; padding:8px 0 40px;}
+  button.enviar{
+    background:var(--verde-oscuro); color:var(--blanco); border:none; border-radius:10px;
+    padding:16px 40px; font-family:'Rajdhani', sans-serif; font-size:1.2rem; font-weight:700;
+    letter-spacing:.02em; cursor:pointer; transition:background .15s ease, transform .15s ease;
+  }
+  button.enviar:hover{background:#0F241C; transform:translateY(-1px);}
+  .enviar-hint{font-size:.82rem; color:var(--tinta-suave); margin-top:10px;}
+
+  footer{
+    text-align:center; padding:26px 24px 40px; color:var(--tinta-suave); font-size:.85rem;
+  }
+  footer a{color:var(--verde-medio); font-weight:500;}
+
+  /* Confirmación (fonte) */
+  .confirmacion{
+    display:none; text-align:center; padding:50px 24px; background:var(--blanco);
+    border-radius:14px; border:1px solid #E1E9E0; margin:22px 0;
+  }
+  .confirmacion.show{display:block;}
+  .fuente-svg{width:90px; margin-bottom:14px;}
+  .fuente-svg .chorro{stroke:var(--dorado); stroke-width:3; fill:none; stroke-linecap:round;
+    stroke-dasharray:40; stroke-dashoffset:40; animation:brotar 1.4s ease-out forwards;}
+  .fuente-svg .chorro.c2{animation-delay:.15s;}
+  .fuente-svg .chorro.c3{animation-delay:.3s;}
+  @keyframes brotar{to{stroke-dashoffset:0;}}
+  .confirmacion h2{color:var(--verde-oscuro); margin:0 0 8px;}
+  .confirmacion p{color:var(--tinta-suave); max-width:44ch; margin:0 auto;}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .fuente-svg .chorro{animation:none; stroke-dashoffset:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <img src="Logo_Sin_Fondo.png" alt="Escudo Club Deportivo Celenis" class="hero-logo">
+    <div class="hero-text">
+      <p class="eyebrow">Alta de socios · #somoscelenis</p>
+      <h1>Club Deportivo Celenis</h1>
+      <p class="motto">"Xuntos chegamos máis lonxe"</p>
+      <p class="lead">Somos un grupo de amigos de Caldas de Reis que roda, camiña e descobre a
+        natureza en bici de estrada, MTB e sendeirismo. Non competimos entre nós: sumamos
+        quilómetros e compañía. Cóntanos quen es e con que disciplina queres empezar.</p>
+      <div class="hero-tags">
+        <span class="tag">🚴 Estrada</span>
+        <span class="tag">⛰️ MTB</span>
+        <span class="tag">🥾 Sendeirismo</span>
+      </div>
+      <a href="#paso-1" class="cta-scroll">Empezar inscrición →</a>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="stepper-wrap">
+    <div class="wheel-row">
+      <svg class="wheel" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="rim" cx="50" cy="50" r="40"/>
+        <g id="spokes"></g>
+        <circle class="hub" cx="50" cy="50" r="8"/>
+      </svg>
+      <div class="wheel-labels" id="wheel-labels">
+        <span class="wheel-label" data-paso="1">Datos</span>
+        <span class="wheel-label" data-paso="2">Contacto</span>
+        <span class="wheel-label" data-paso="3">Enderezo</span>
+        <span class="wheel-label" data-paso="4">Tipo socio</span>
+        <span class="wheel-label" data-paso="5">Disciplinas</span>
+        <span class="wheel-label" data-paso="6">Dispoñib.</span>
+        <span class="wheel-label" data-paso="7">Consent.</span>
+      </div>
+    </div>
+  </div>
+
+  <form id="form-alta" novalidate>
+
+    <!-- PASO 1 -->
+    <section class="paso" id="paso-1" data-paso="1">
+      <h2><span class="num-badge">1</span>Datos persoais</h2>
+      <p class="paso-sub">Para identificarte como socio ou socia do club.</p>
+
+      <div class="campo">
+        <label for="nombre">Nome completo<span class="req">*</span></label>
+        <input type="text" id="nombre" name="nombre" required autocomplete="name">
+        <p class="error-msg">Indica o teu nome e apelidos.</p>
+      </div>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="fecha-nacimiento">Data de nacemento<span class="req">*</span></label>
+          <input type="date" id="fecha-nacimiento" name="fecha_nacimiento" required>
+          <p class="error-msg">Indica a túa data de nacemento.</p>
+        </div>
+        <div class="campo">
+          <label for="documento">DNI / NIE<span class="req">*</span></label>
+          <input type="text" id="documento" name="documento" placeholder="12345678A" required>
+          <p class="error-msg">Indica o teu documento de identidade.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 2 -->
+    <section class="paso" id="paso-2" data-paso="2">
+      <h2><span class="num-badge">2</span>Contacto</h2>
+      <p class="paso-sub">Así avisámoste de rutas, quedadas e novas do club.</p>
+
+      <div class="campo">
+        <label for="email">Correo electrónico<span class="req">*</span></label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+        <p class="error-msg">Indica un correo electrónico válido.</p>
+      </div>
+      <div class="fila">
+        <div class="campo">
+          <label for="telefono">Teléfono<span class="req">*</span></label>
+          <input type="tel" id="telefono" name="telefono" placeholder="600 000 000" required autocomplete="tel">
+          <p class="error-msg">Indica un teléfono de contacto.</p>
+        </div>
+        <div class="campo">
+          <label for="localidad">Cidade / localidade<span class="req">*</span></label>
+          <input type="text" id="localidad" name="localidad" placeholder="Caldas de Reis" required>
+          <p class="error-msg">Indica a túa localidade.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 3 -->
+    <section class="paso" id="paso-3" data-paso="3">
+      <h2><span class="num-badge">3</span>Enderezo</h2>
+      <p class="paso-sub">Só o usamos para trámites do club (por exemplo, envío de equipación).</p>
+
+      <div class="fila3">
+        <div class="campo">
+          <label for="calle">Rúa<span class="req">*</span></label>
+          <input type="text" id="calle" name="calle" required>
+          <p class="error-msg">Indica o nome da rúa.</p>
+        </div>
+        <div class="campo">
+          <label for="numero">Número<span class="req">*</span></label>
+          <input type="text" id="numero" name="numero" required>
+          <p class="error-msg">Indica o número.</p>
+        </div>
+        <div class="campo">
+          <label for="cp">Código postal<span class="req">*</span></label>
+          <input type="text" id="cp" name="cp" placeholder="36650" required>
+          <p class="error-msg">Indica o código postal.</p>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="ciudad-direccion">Cidade<span class="req">*</span></label>
+        <input type="text" id="ciudad-direccion" name="ciudad_direccion" required>
+        <p class="error-msg">Indica a cidade.</p>
+      </div>
+    </section>
+
+    <!-- PASO 4: TIPO DE SOCIO -->
+    <section class="paso" id="paso-4" data-paso="4">
+      <h2><span class="num-badge">4</span>Tipo de socio</h2>
+      <p class="paso-sub">Escolle a modalidade coa que queres formar parte do Club Celenis.</p>
+
+      <div class="socio-grid">
+        <label class="socio-card">
+          <input type="radio" name="tipo_socio" value="patrocinador_colaborador" required>
+          <div class="card-inner">
+            <span class="icono">🤝</span>
+            <span class="titulo">Patrocinador — Socio Colaborador</span>
+            <p class="desc">Apoia o club economicamente ou con recursos, contribuíndo ao seu crecemento e sostibilidade.</p>
+          </div>
+        </label>
+        <label class="socio-card">
+          <input type="radio" name="tipo_socio" value="participativo" required>
+          <div class="card-inner">
+            <span class="icono">🚴</span>
+            <span class="titulo">Socio Activo</span>
+            <p class="desc">Participa activamente nas rutas, saídas e actividades organizadas polo club.</p>
+          </div>
+        </label>
+        <label class="socio-card">
+          <input type="radio" name="tipo_socio" value="honorifico" required>
+          <div class="card-inner">
+            <span class="icono">🏅</span>
+            <span class="titulo">Socio Simpatizante</span>
+            <p class="desc">Apoio e colaboración cos fins do club sen asumir ningún compromiso.</p>
+          </div>
+        </label>
+      </div>
+      <p class="error-msg" id="error-tipo-socio">Escolle un tipo de socio.</p>
+    </section>
+
+    <!-- PASO 5 -->
+    <section class="paso" id="paso-5" data-paso="5">
+      <h2><span class="num-badge">5</span>Disciplinas de interese</h2>
+      <p class="paso-sub">Marca todas as que practiques ou queiras probar, e indica o teu nivel en cada unha.</p>
+
+      <div class="disciplina-card" data-disciplina="carretera">
+        <label class="disciplina-head">
+          <input type="checkbox" name="disciplina" value="carretera">
+          <span class="icono">🚴</span>
+          <span class="titulo">Ciclismo de estrada</span>
+        </label>
+        <div class="nivel-select">
+          <label>O teu nivel</label>
+          <div class="nivel-opciones">
+            <label><input type="radio" name="nivel_carretera" value="principiante"><span>Principiante</span></label>
+            <label><input type="radio" name="nivel_carretera" value="intermedio"><span>Intermedio</span></label>
+            <label><input type="radio" name="nivel_carretera" value="avanzado"><span>Avanzado</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="disciplina-card" data-disciplina="mtb">
+        <label class="disciplina-head">
+          <input type="checkbox" name="disciplina" value="mtb">
+          <span class="icono">⛰️</span>
+          <span class="titulo">Ciclismo de montaña (MTB)</span>
+        </label>
+        <div class="nivel-select">
+          <label>O teu nivel</label>
+          <div class="nivel-opciones">
+            <label><input type="radio" name="nivel_mtb" value="principiante"><span>Principiante</span></label>
+            <label><input type="radio" name="nivel_mtb" value="intermedio"><span>Intermedio</span></label>
+            <label><input type="radio" name="nivel_mtb" value="avanzado"><span>Avanzado</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="disciplina-card" data-disciplina="senderismo">
+        <label class="disciplina-head">
+          <input type="checkbox" name="disciplina" value="senderismo">
+          <span class="icono">🥾</span>
+          <span class="titulo">Sendeirismo</span>
+        </label>
+        <div class="nivel-select">
+          <label>O teu nivel</label>
+          <div class="nivel-opciones">
+            <label><input type="radio" name="nivel_senderismo" value="principiante"><span>Principiante</span></label>
+            <label><input type="radio" name="nivel_senderismo" value="intermedio"><span>Intermedio</span></label>
+            <label><input type="radio" name="nivel_senderismo" value="avanzado"><span>Avanzado</span></label>
+          </div>
+        </div>
+      </div>
+      <p class="error-msg" id="error-disciplina">Selecciona polo menos unha disciplina.</p>
+    </section>
+
+    <!-- PASO 6 -->
+    <section class="paso" id="paso-6" data-paso="6">
+      <h2><span class="num-badge">6</span>Dispoñibilidade</h2>
+      <p class="paso-sub">Que días adoitas ter libres para saír co grupo?</p>
+
+      <div class="campo">
+        <label>Días da semana</label>
+        <div class="dias-grid">
+          <label class="dia-chip"><input type="checkbox" name="dia" value="L"><span>L</span></label>
+          <label class="dia-chip"><input type="checkbox" name="dia" value="M"><span>M</span></label>
+          <label class="dia-chip"><input type="checkbox" name="dia" value="X"><span>X</span></label>
+          <label class="dia-chip"><input type="checkbox" name="dia" value="J"><span>J</span></label>
+          <label class="dia-chip"><input type="checkbox" name="dia" value="V"><span>V</span></label>
+          <label class="dia-chip"><input type="checkbox" name="dia" value="S"><span>S</span></label>
+          <label class="dia-chip"><input type="checkbox" name="dia" value="D"><span>D</span></label>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Franxa horaria preferida</label>
+        <div class="franjas">
+          <label class="franja-chip"><input type="checkbox" name="franja" value="manana"><span>Mañás</span></label>
+          <label class="franja-chip"><input type="checkbox" name="franja" value="tarde"><span>Tardes</span></label>
+          <label class="franja-chip"><input type="checkbox" name="franja" value="fin_semana"><span>Fins de semana</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 7 -->
+    <section class="paso" id="paso-7" data-paso="7">
+      <h2><span class="num-badge">7</span>Consentimento</h2>
+      <p class="paso-sub">Precisamos da túa conformidade para tramitar a alta.</p>
+
+      <div class="consent">
+        <input type="checkbox" id="acepta-terminos" name="acepta_terminos" required>
+        <label for="acepta-terminos">Lin e acepto os <a href="termos-e-condicions-celenis-gl.html" target="_blank">termos e condicións</a> do Club Deportivo Celenis<span class="req">*</span></label>
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="acepta-contacto" name="acepta_contacto" required>
+        <label for="acepta-contacto">Autorizo ao club a contactar comigo por correo electrónico e/ou teléfono para información sobre actividades, rutas e quedadas<span class="req">*</span></label>
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="acepta-imagen" name="acepta_imagen">
+        <label for="acepta-imagen">Autorizo o uso de imaxes e vídeos nos que apareza durante actividades do club, con fins de comunicación (redes sociais, web) — opcional</label>
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="acepta-strava" name="acepta_strava">
+        <label for="acepta-strava">Autorizo a vinculación do meu perfil de Strava co club/club de Strava de Celenis para o seguimento conxunto de actividade deportiva. Entendo que esta vinculación é voluntaria e podo desactivala en calquera momento — opcional</label>
+      </div>
+      <p class="error-msg" id="error-consent">Debes aceptar os termos e a autorización de contacto para continuar.</p>
+    </section>
+
+    <div class="enviar-wrap">
+      <button type="submit" class="enviar">Unirme ao club →</button>
+      <p class="enviar-hint">Recibirás a confirmación en <span class="mono">celenisbikeclub@gmail.com</span></p>
+    </div>
+  </form>
+
+  <div class="confirmacion" id="confirmacion">
+    <svg class="fuente-svg" viewBox="0 0 100 100">
+      <path class="chorro c1" d="M50 60 Q50 30 30 20"/>
+      <path class="chorro c2" d="M50 60 Q50 25 50 15"/>
+      <path class="chorro c3" d="M50 60 Q50 30 70 20"/>
+      <ellipse cx="50" cy="65" rx="26" ry="7" fill="none" stroke="#C9A227" stroke-width="3"/>
+    </svg>
+    <h2>Benvido/a a Celenis!</h2>
+    <p>Recibimos a túa solicitude de alta. En breve escribirémosche desde celenisbikeclub@gmail.com para confirmar a túa incorporación e contarche a próxima quedada.</p>
+  </div>
+
+</div>
+
+<footer>
+  Club Deportivo Celenis · Caldas de Reis, Galicia<br>
+  <a href="mailto:celenisbikeclub@gmail.com">celenisbikeclub@gmail.com</a>
+</footer>
+
+<script>
+(function(){
+  // 👉 Pega aquí a URL da túa implementación de Apps Script (remata en /exec)
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxSarbbCQ4ZcCsrwSdMHmTacG6T4f1wnx0gJGqcUg6UszznzzZ4xpdIf7EVov-ad6r/exec';
+
+  const pasos = [1,2,3,4,5,6,7];
+  const spokesGroup = document.getElementById('spokes');
+  const cx=50, cy=50, rOuter=38, rInner=18;
+  pasos.forEach((n,i)=>{
+    const angle = (i / pasos.length) * 2*Math.PI - Math.PI/2;
+    const x1 = cx + rInner*Math.cos(angle), y1 = cy + rInner*Math.sin(angle);
+    const x2 = cx + rOuter*Math.cos(angle), y2 = cy + rOuter*Math.sin(angle);
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+    line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+    line.setAttribute('class','spoke');
+    line.setAttribute('id','spoke-'+n);
+    spokesGroup.appendChild(line);
+  });
+
+  function seccionCompleta(sec){
+    const requeridos = sec.querySelectorAll('[required]');
+    for(const campo of requeridos){
+      if(campo.type === 'checkbox'){ if(!campo.checked) return false; }
+      else if(campo.type === 'radio'){
+        const grupo = sec.querySelectorAll('input[name="'+campo.name+'"]');
+        const marcado = Array.from(grupo).some(r=>r.checked);
+        if(!marcado) return false;
+      }
+      else if(!campo.value.trim()) return false;
+    }
+    if(sec.id === 'paso-5'){
+      const marcada = sec.querySelector('input[name="disciplina"]:checked');
+      if(!marcada) return false;
+    }
+    return true;
+  }
+
+  function actualizarWheel(){
+    pasos.forEach(n=>{
+      const sec = document.getElementById('paso-'+n);
+      const completo = seccionCompleta(sec);
+      document.getElementById('spoke-'+n).classList.toggle('done', completo);
+      const label = document.querySelector('.wheel-label[data-paso="'+n+'"]');
+      label.classList.toggle('done', completo);
+    });
+  }
+
+  document.getElementById('form-alta').addEventListener('input', actualizarWheel);
+  document.getElementById('form-alta').addEventListener('change', actualizarWheel);
+
+  // Resaltar sección activa según scroll
+  const secciones = document.querySelectorAll('section.paso');
+  const labels = document.querySelectorAll('.wheel-label');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const n = entry.target.dataset.paso;
+        labels.forEach(l=> l.classList.toggle('active', l.dataset.paso === n));
+      }
+    });
+  }, {rootMargin:'-40% 0px -50% 0px'});
+  secciones.forEach(s=>observer.observe(s));
+
+  // Mostrar/ocultar nivel ao marcar disciplina
+  document.querySelectorAll('.disciplina-card').forEach(card=>{
+    const check = card.querySelector('input[type=checkbox]');
+    check.addEventListener('change', ()=>{
+      card.classList.toggle('marcada', check.checked);
+    });
+  });
+
+  // Validación e envío
+  const form = document.getElementById('form-alta');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valido = true;
+
+    form.querySelectorAll('.campo').forEach(campo=>{
+      const input = campo.querySelector('input,select');
+      if(!input) return;
+      if(input.hasAttribute('required')){
+        const ok = input.type === 'checkbox' ? input.checked : input.value.trim() !== '';
+        campo.classList.toggle('invalid', !ok);
+        if(!ok) valido = false;
+      }
+    });
+
+    const tipoSocio = form.querySelector('input[name="tipo_socio"]:checked');
+    document.getElementById('error-tipo-socio').style.display = tipoSocio ? 'none' : 'block';
+    if(!tipoSocio) valido = false;
+
+    const discSeleccionada = form.querySelector('input[name="disciplina"]:checked');
+    document.getElementById('error-disciplina').style.display = discSeleccionada ? 'none' : 'block';
+    if(!discSeleccionada) valido = false;
+
+    const terminos = document.getElementById('acepta-terminos').checked;
+    const contacto = document.getElementById('acepta-contacto').checked;
+    document.getElementById('error-consent').style.display = (terminos && contacto) ? 'none' : 'block';
+    if(!terminos || !contacto) valido = false;
+
+    if(!valido){
+      const primerError = form.querySelector('.invalid, #error-tipo-socio[style*="block"], #error-disciplina[style*="block"], #error-consent[style*="block"]');
+      if(primerError) primerError.closest('section')?.scrollIntoView({behavior:'smooth', block:'start'});
+      return;
+    }
+
+    const boton = form.querySelector('button.enviar');
+    const textoOriginal = boton.textContent;
+    boton.disabled = true;
+    boton.textContent = 'Enviando...';
+
+    const fd = new FormData(form);
+    const datos = {
+      nombre: fd.get('nombre') || '',
+      fecha_nacimiento: fd.get('fecha_nacimiento') || '',
+      documento: fd.get('documento') || '',
+      email: fd.get('email') || '',
+      telefono: fd.get('telefono') || '',
+      localidad: fd.get('localidad') || '',
+      calle: fd.get('calle') || '',
+      numero: fd.get('numero') || '',
+      cp: fd.get('cp') || '',
+      ciudad_direccion: fd.get('ciudad_direccion') || '',
+      tipo_socio: fd.get('tipo_socio') || '',
+      disciplinas: fd.getAll('disciplina'),
+      nivel_carretera: fd.get('nivel_carretera') || '',
+      nivel_mtb: fd.get('nivel_mtb') || '',
+      nivel_senderismo: fd.get('nivel_senderismo') || '',
+      dias: fd.getAll('dia'),
+      franjas: fd.getAll('franja'),
+      acepta_terminos: !!fd.get('acepta_terminos'),
+      acepta_contacto: !!fd.get('acepta_contacto'),
+      acepta_imagen: !!fd.get('acepta_imagen'),
+      acepta_strava: !!fd.get('acepta_strava')
+    };
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(datos)
+    })
+    .then(res => res.json())
+    .then(res => {
+      if(res.result !== 'ok') throw new Error(res.error || 'Erro descoñecido');
+      form.style.display = 'none';
+      document.getElementById('confirmacion').classList.add('show');
+      document.getElementById('confirmacion').scrollIntoView({behavior:'smooth', block:'start'});
+    })
+    .catch(err => {
+      boton.disabled = false;
+      boton.textContent = textoOriginal;
+      alert('Non se puido enviar a solicitude. Téntao de novo nuns minutos ou escribe a ' +
+            'celenisbikeclub@gmail.com. (' + err.message + ')');
+    });
+  });
+
+  actualizarWheel();
+})();
+</script>
+
+</body>
+</html>
