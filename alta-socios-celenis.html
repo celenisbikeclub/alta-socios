@@ -673,12 +673,13 @@
 
     fetch(SCRIPT_URL, {
       method: 'POST',
+      mode: 'no-cors',
       headers: {'Content-Type': 'text/plain;charset=utf-8'},
       body: JSON.stringify(datos)
     })
-    .then(res => res.json())
-    .then(res => {
-      if(res.result !== 'ok') throw new Error(res.error || 'Erro descoñecido');
+    .then(() => {
+      // En modo no-cors no podemos leer la respuesta de Apps Script,
+      // pero si fetch no lanza error de red, la solicitud ha llegado.
       form.style.display = 'none';
       document.getElementById('confirmacion').classList.add('show');
       document.getElementById('confirmacion').scrollIntoView({behavior:'smooth', block:'start'});
