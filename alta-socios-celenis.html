@@ -585,7 +585,7 @@
   document.getElementById('form-alta').addEventListener('input', actualizarWheel);
   document.getElementById('form-alta').addEventListener('change', actualizarWheel);
 
-  /* ===== Gardar e restaurar progreso (sessionStorage) =====
+  /* ===== Gardar e restaurar progreso (localStorage) =====
      Isto permite que, ao abrir os termos e condicións nunha pestana
      nova e volver despois ao formulario, os datos xa escritos non
      se perdan. */
@@ -605,13 +605,23 @@
         datos[campo.name] = campo.value;
       }
     });
-    try{ sessionStorage.setItem(CLAVE_PROGRESO, JSON.stringify(datos)); }catch(err){}
+    try{
+      localStorage.setItem(CLAVE_PROGRESO, JSON.stringify({ datos: datos, gardadoEn: Date.now() }));
+    }catch(err){}
   }
 
   function restaurarProgreso(){
-    let datos;
-    try{ datos = JSON.parse(sessionStorage.getItem(CLAVE_PROGRESO) || 'null'); }catch(err){ datos = null; }
-    if(!datos) return;
+    let paquete;
+    try{ paquete = JSON.parse(localStorage.getItem(CLAVE_PROGRESO) || 'null'); }catch(err){ paquete = null; }
+    if(!paquete || !paquete.datos) return;
+
+    const VINTECATRO_HORAS = 24 * 60 * 60 * 1000;
+    if(Date.now() - (paquete.gardadoEn || 0) > VINTECATRO_HORAS){
+      localStorage.removeItem(CLAVE_PROGRESO);
+      return;
+    }
+
+    const datos = paquete.datos;
 
     form0.querySelectorAll('input, select').forEach(campo=>{
       if(!campo.name || !(campo.name in datos)) return;
@@ -731,7 +741,7 @@
     .then(() => {
       // En modo no-cors no podemos leer la respuesta de Apps Script,
       // pero si fetch no lanza error de red, la solicitud ha llegado.
-      try{ sessionStorage.removeItem(CLAVE_PROGRESO); }catch(err){}
+      try{ localStorage.removeItem(CLAVE_PROGRESO); }catch(err){}
       form.style.display = 'none';
       document.getElementById('confirmacion').classList.add('show');
       document.getElementById('confirmacion').scrollIntoView({behavior:'smooth', block:'start'});
