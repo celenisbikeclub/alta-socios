@@ -585,6 +585,57 @@
   document.getElementById('form-alta').addEventListener('input', actualizarWheel);
   document.getElementById('form-alta').addEventListener('change', actualizarWheel);
 
+  /* ===== Gardar e restaurar progreso (sessionStorage) =====
+     Isto permite que, ao abrir os termos e condicións nunha pestana
+     nova e volver despois ao formulario, os datos xa escritos non
+     se perdan. */
+  const CLAVE_PROGRESO = 'celenisAltaProgreso';
+  const form0 = document.getElementById('form-alta');
+
+  function gardarProgreso(){
+    const datos = {};
+    form0.querySelectorAll('input, select').forEach(campo=>{
+      if(!campo.name) return;
+      if(campo.type === 'checkbox' || campo.type === 'radio'){
+        if(campo.checked){
+          if(!datos[campo.name]) datos[campo.name] = [];
+          datos[campo.name].push(campo.value);
+        }
+      } else {
+        datos[campo.name] = campo.value;
+      }
+    });
+    try{ sessionStorage.setItem(CLAVE_PROGRESO, JSON.stringify(datos)); }catch(err){}
+  }
+
+  function restaurarProgreso(){
+    let datos;
+    try{ datos = JSON.parse(sessionStorage.getItem(CLAVE_PROGRESO) || 'null'); }catch(err){ datos = null; }
+    if(!datos) return;
+
+    form0.querySelectorAll('input, select').forEach(campo=>{
+      if(!campo.name || !(campo.name in datos)) return;
+      const valor = datos[campo.name];
+      if(campo.type === 'checkbox' || campo.type === 'radio'){
+        campo.checked = Array.isArray(valor) && valor.includes(campo.value);
+      } else {
+        campo.value = valor;
+      }
+    });
+
+    // Actualizar visualmente as tarxetas de disciplina xa marcadas
+    document.querySelectorAll('.disciplina-card').forEach(card=>{
+      const check = card.querySelector('input[type=checkbox]');
+      if(check) card.classList.toggle('marcada', check.checked);
+    });
+
+    actualizarWheel();
+  }
+
+  form0.addEventListener('input', gardarProgreso);
+  form0.addEventListener('change', gardarProgreso);
+  restaurarProgreso();
+
   // Resaltar sección activa según scroll
   const secciones = document.querySelectorAll('section.paso');
   const labels = document.querySelectorAll('.wheel-label');
@@ -680,6 +731,7 @@
     .then(() => {
       // En modo no-cors no podemos leer la respuesta de Apps Script,
       // pero si fetch no lanza error de red, la solicitud ha llegado.
+      try{ sessionStorage.removeItem(CLAVE_PROGRESO); }catch(err){}
       form.style.display = 'none';
       document.getElementById('confirmacion').classList.add('show');
       document.getElementById('confirmacion').scrollIntoView({behavior:'smooth', block:'start'});
